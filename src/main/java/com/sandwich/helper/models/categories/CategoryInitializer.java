@@ -17,20 +17,8 @@ public class CategoryInitializer {
 
             if (categoryRepository.count() == 0) {
 
-                String[] categories = {
-                        "Продукты",
-                        "Лекарства",
-                        "Технология",
-                        "Помощь",
-                        "Сопровождение",
-                        "Другое"
-                };
-
-                for (String name : categories) {
-                    Category category = new Category();
-                    category.setName(name);
-
-                    categoryRepository.save(category);
+                for(Categories categories : Categories.values()) {
+                    categoryRepository.setCategory(categories.getId(), categories.getName());
                 }
             }
         };

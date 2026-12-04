@@ -1,11 +1,13 @@
 package com.sandwich.helper.models.users;
 
+import com.sandwich.helper.models.volunteers.Volunteer;
 import com.sandwich.helper.models.volunteers.VolunteerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Service
@@ -50,5 +52,11 @@ public class UserDao {
 
     public boolean isVolunteer(Long id) {
         return volunteerRepository.checkAvailableById(id);
+    }
+
+    public List<String> getVolunteerSkills(Long id) {
+        Volunteer volunteer = volunteerRepository.getVolunteer(id);
+        List<String> skills = new ArrayList<>(Arrays.asList(volunteer.getSkills().split(" ")));
+        return skills;
     }
 }

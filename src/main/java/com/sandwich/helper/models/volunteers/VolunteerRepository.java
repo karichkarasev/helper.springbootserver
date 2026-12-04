@@ -15,7 +15,7 @@ public interface VolunteerRepository extends CrudRepository<Volunteer, Integer> 
     boolean checkAvailableById(@Param("id") Long id);
 
     @Query(value = "SELECT * FROM volunteers WHERE user_id = :id", nativeQuery = true)
-    Volunteer getVolunteer(@Param("email") Long id);
+    Volunteer getVolunteer(@Param("id") Long id);
 
     @Transactional
     @Modifying
