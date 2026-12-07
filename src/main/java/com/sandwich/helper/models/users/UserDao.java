@@ -50,10 +50,6 @@ public class UserDao {
         return userEntityRepository.getUser(email);
     }
 
-    public boolean isVolunteer(Long id) {
-        return volunteerRepository.checkAvailableById(id);
-    }
-
     public List<String> getVolunteerSkills(Long id) {
         Volunteer volunteer = volunteerRepository.getVolunteer(id);
         List<String> skills = new ArrayList<>(Arrays.asList(volunteer.getSkills().split(" ")));

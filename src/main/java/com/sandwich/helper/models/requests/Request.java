@@ -14,6 +14,8 @@ public class Request {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private long client_id;
+    @Column(nullable = true)
+    private Long volunteer_id;
     private int category_id;
     private String title;
     private String description;
@@ -30,6 +32,14 @@ public class Request {
 
     public void setClient_id(long client_id) {
         this.client_id = client_id;
+    }
+
+    public Long getVolunteer_id() {
+        return volunteer_id;
+    }
+
+    public void setVolunteer_id(Long volunteer_id) {
+        this.volunteer_id = volunteer_id;
     }
 
     public int getCategory_id() {

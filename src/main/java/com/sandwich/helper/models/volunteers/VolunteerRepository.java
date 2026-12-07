@@ -24,4 +24,10 @@ public interface VolunteerRepository extends CrudRepository<Volunteer, Integer> 
                              @Param("skills") String skills,
                              @Param("user_id") Long userId,
                              @Param("completed_tasks") int completedTasksCount);
+
+    @Modifying
+    @Transactional
+    @Query(value = "UPDATE volunteers SET is_available = :available WHERE user_id = :user_id", nativeQuery = true)
+    void setAvailable(@Param("user_id") Long user_id,
+                      @Param("available") boolean available);
 }
