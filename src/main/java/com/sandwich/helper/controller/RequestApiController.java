@@ -119,6 +119,7 @@ public class RequestApiController {
         }
         updateRequestStatus(request_id, RequestsStatus.COMPLETED.toString());
         volunteerRepository.setAvailable(volunteer_id, true);
+        volunteerRepository.addCompletedTask(volunteer_id);
         return new ResponseEntity<>("Вы успешно выполнили задачу!", HttpStatus.OK);
     }
 }

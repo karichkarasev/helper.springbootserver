@@ -42,4 +42,9 @@ public class UserApiController {
     public List<String> getVolunteerSkills(@PathVariable Long id) {
         return userDao.getVolunteerSkills(id);
     }
+
+    @GetMapping("/volunteers/get-completed-tasks-count/{id}")
+    public int getCompletedTasksCount(@PathVariable Long id) {
+        return volunteerRepository.getCompletedTasksCountById(id);
+    }
 }

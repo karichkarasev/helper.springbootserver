@@ -30,4 +30,12 @@ public interface VolunteerRepository extends CrudRepository<Volunteer, Integer> 
     @Query(value = "UPDATE volunteers SET is_available = :available WHERE user_id = :user_id", nativeQuery = true)
     void setAvailable(@Param("user_id") Long user_id,
                       @Param("available") boolean available);
+
+    @Modifying
+    @Transactional
+    @Query(value = "UPDATE volunteers SET completed_tasks = completed_tasks + 1 WHERE user_id = :user_id", nativeQuery = true)
+    void addCompletedTask(@Param("user_id") Long user_id);
+
+    @Query(value = "SELECT completed_tasks FROM volunteers WHERE user_id = :id", nativeQuery = true)
+    int getCompletedTasksCountById(@Param("id") Long id);
 }
